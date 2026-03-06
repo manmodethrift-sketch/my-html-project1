@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Happy Birthday Jiya ❤️</title>
+
+<style>
+
+body{
+margin:0;
+font-family:Arial;
+background:#ffdee9;
+text-align:center;
+overflow:hidden;
+}
+
+.page{
+display:none;
+height:100vh;
+justify-content:center;
+align-items:center;
+flex-direction:column;
+}
+
+.active{
+display:flex;
+}
+
+button{
+padding:12px 25px;
+border:none;
+background:#ff4d6d;
+color:white;
+font-size:18px;
+border-radius:10px;
+cursor:pointer;
+margin-top:20px;
+}
+
+input{
+padding:10px;
+font-size:18px;
+border-radius:10px;
+border:none;
+}
+
+h1{
+font-size:50px;
+color:#ff2e63;
+}
+
+.book img{
+width:300px;
+height:300px;
+border-radius:20px;
+}
+
+#sunflower{
+position:absolute;
+font-size:30px;
+animation:fall 5s linear infinite;
+}
+
+@keyframes fall{
+0%{top:-50px}
+100%{top:100vh}
+}
+
+.firework{
+position:absolute;
+font-size:25px;
+animation:boom 1s infinite;
+}
+
+@keyframes boom{
+0%{opacity:0}
+50%{opacity:1}
+100%{opacity:0}
+}
+
+.grid{
+display:grid;
+grid-template-columns:repeat(5,60px);
+gap:10px;
+margin-top:20px;
+}
+
+.cell{
+width:60px;
+height:60px;
+background:white;
+display:flex;
+align-items:center;
+justify-content:center;
+font-size:25px;
+border-radius:10px;
+cursor:pointer;
+}
+
+.heart{
+color:red;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- PASSWORD PAGE -->
+
+<div class="page active" id="page1">
+<h2>Enter Password to Unlock Jiya's Surprise 💖</h2>
+<input type="password" id="pass">
+<button onclick="check()">Unlock</button>
+</div>
+
+<!-- BIRTHDAY PAGE -->
+
+<div class="page" id="page2">
+<h1>🎉 Happy Birthday Jiya 🎂</h1>
+<button onclick="next(3)">Next Surprise ➜</button>
+</div>
+
+<!-- BOOK PAGE -->
+
+<div class="page" id="page3">
+<div class="book">
+<img id="photo" src="photo1.jpg">
+<p id="caption">Our First Memory ❤️</p>
+</div>
+<button onclick="nextPhoto()">Next Page</button>
+</div>
+
+<!-- LOVE PAGE -->
+
+<div class="page" id="page4">
+<h1>I Love You<br>My World ❤️<br>Jiya</h1>
+<button onclick="next(5)">Next Surprise</button>
+</div>
+
+<!-- GAME -->
+
+<div class="page" id="page5">
+<h2>Collect 5 Hearts ❤️</h2>
+<div class="grid" id="grid"></div>
+<p id="score">0 / 5</p>
+</div>
+
+<!-- FINAL MESSAGE -->
+
+<div class="page" id="page6">
+<h2>
+
+Dear Jiya ❤️ <br><br>
+
+Happy Birthday to the most beautiful girl in my world. <br><br>
+
+You are my happiness, my smile, and my everything. <br><br>
+
+Thank you for coming into my life. <br><br>
+
+I Love You Forever 💖 <br><br>
+
+— Rushabh
+
+</h2>
+</div>
+
+<script>
+
+function check(){
+let p=document.getElementById("pass").value
+if(p=="jiya"){
+next(2)
+startEffects()
+}else{
+alert("Wrong Password 😅")
+}
+}
+
+function next(num){
+document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"))
+document.getElementById("page"+num).classList.add("active")
+}
+
+/* SUNFLOWER + FIREWORK */
+
+function startEffects(){
+
+for(let i=0;i<15;i++){
+let s=document.createElement("div")
+s.id="sunflower"
+s.innerHTML="🌻"
+s.style.left=Math.random()*100+"%"
+s.style.animationDuration=(3+Math.random()*5)+"s"
+document.body.appendChild(s)
+}
+
+for(let i=0;i<6;i++){
+let f=document.createElement("div")
+f.className="firework"
+f.innerHTML="🎆"
+f.style.right="10px"
+f.style.top=(20*i)+"%"
+document.body.appendChild(f)
+}
+
+}
+
+/* BOOK */
+
+let photos=[
+"photo1.jpg",
+"photo2.jpg",
+"photo3.jpg",
+"photo4.jpg",
+"photo5.jpg"
+]
+
+let captions=[
+"Our First Memory ❤️",
+"My Favorite Smile 😊",
+"Every Moment With You 💫",
+"You Make My World Beautiful 🌍",
+"Forever With You 💕"
+]
+
+let index=0
+
+function nextPhoto(){
+
+index++
+
+if(index<5){
+
+document.getElementById("photo").src=photos[index]
+document.getElementById("caption").innerText=captions[index]
+
+}else{
+next(4)
+startGame()
+}
+
+}
+
+/* GAME */
+
+function startGame(){
+
+let grid=document.getElementById("grid")
+
+for(let i=0;i<25;i++){
+
+let cell=document.createElement("div")
+cell.className="cell"
+
+if(Math.random()<0.25){
+cell.innerHTML="❤️"
+cell.classList.add("heart")
+}
+
+cell.onclick=function(){
+if(cell.classList.contains("heart")){
+cell.innerHTML=""
+score++
+document.getElementById("score").innerText=score+" / 5"
+if(score==5){
+setTimeout(()=>next(6),800)
+}
+}
+}
+
+grid.appendChild(cell)
+
+}
+
+}
+
+let score=0
+
+</script>
+
+</body>
+</html>
